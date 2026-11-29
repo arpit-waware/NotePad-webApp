@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>My Notes | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <h1>My Notes</h1>
+
+        <div>
+            <span>Welcome, {{ username }}!</span>
+
+            <form method="POST"
+                  action="{{ url_for('logout') }}"
+                  style="display:inline;">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="note-editor">
+            <h2>Create a New Note</h2>
+
+            <form id="noteForm" method="POST"
+                  action="{{ url_for('save_note') }}">
+
+                <input type="text"
+                       id="noteTitle"
+                       placeholder="Enter note title"
+                       maxlength="150"
+                       required>
+
+                <textarea id="noteContent"
+                          placeholder="Write your note here..."
+                          maxlength="20000"
+                          required></textarea>
+
+                <button type="submit" id="saveBtn">
+                    Save Note
+                </button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="notes-section">
+            <h2>Your Saved Notes</h2>
+
+            <div id="notesContainer">
+                <p>Loading notes...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
